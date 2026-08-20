@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #12181a;
+  --ink-2: #1b2326;
+  --paper: #ece3d0;
+  --paper-2: #e0d3b6;
+  --paper-3: #d6c69f;
+  --brass: #b8863b;
+  --brass-light: #d9ae66;
+  --route: #c1432a;
+  --route-light: #e0684a;
+  --moss: #4b5d45;
+  --text-ink: #eee6d4;
+  --text-ink-dim: #a99e8b;
+  --text-paper: #201a12;
+  --text-paper-dim: #6b5f49;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-brass: var(--brass);
+  --color-brass-light: var(--brass-light);
+  --color-route: var(--route);
+  --color-route-light: var(--route-light);
+  --color-moss: var(--moss);
+  --color-text-ink: var(--text-ink);
+  --color-text-ink-dim: var(--text-ink-dim);
+  --color-text-paper: var(--text-paper);
+  --color-text-paper-dim: var(--text-paper-dim);
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--text-paper);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--route);
+  color: var(--text-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--route);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Faint topographic contour texture, used on dark sections */
+.contours {
+  background-image:
+    radial-gradient(circle at 20% 30%, transparent 0 58px, rgba(238, 230, 212, 0.055) 59px, transparent 61px),
+    radial-gradient(circle at 20% 30%, transparent 0 96px, rgba(238, 230, 212, 0.045) 97px, transparent 99px),
+    radial-gradient(circle at 82% 70%, transparent 0 70px, rgba(238, 230, 212, 0.05) 71px, transparent 73px),
+    radial-gradient(circle at 82% 70%, transparent 0 118px, rgba(238, 230, 212, 0.04) 119px, transparent 121px),
+    radial-gradient(circle at 60% 15%, transparent 0 40px, rgba(238, 230, 212, 0.045) 41px, transparent 43px);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Faint grid, like coordinate paper, used on light sections */
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(32, 26, 18, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 26, 18, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Ticket / instrument-readout stub: perforated punch-holes down one edge */
+.ticket {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(32, 26, 18, 0.14);
+}
+
+.ticket::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background-image: radial-gradient(
+    circle,
+    var(--ink) 2.5px,
+    transparent 2.6px
+  );
+  background-size: 100% 16px;
+  background-repeat: repeat-y;
+  transform: translateX(-1px);
+  opacity: 0.16;
+}
+
+.ticket-dark {
+  background: var(--ink-2);
+  border: 1px solid rgba(238, 230, 212, 0.12);
+}
+
+.ticket-dark::before {
+  background-image: radial-gradient(
+    circle,
+    var(--paper) 2.5px,
+    transparent 2.6px
+  );
+  opacity: 0.14;
+}
+
+.dashed-rule {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0,
+    currentColor 6px,
+    transparent 6px,
+    transparent 13px
+  );
+  height: 1px;
+  opacity: 0.35;
+}
+
+.needle-spin {
+  animation: spin 14s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dash-draw {
+  stroke-dasharray: 6 8;
+  animation: dash 2.4s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
